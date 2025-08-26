@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moodie</title>
+    <style>
+        body{
+            background-color: #e0ddd3;
+        }
+        h1{
+           text-align:center; 
+           font-size:3rem;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bolder;
+        }
+
+        img{
+            width:20rem;
+            height:20rem;
+            padding-right:4rem;
+        
+        }
+
+        .image{
+           margin-left: 15rem;
+        }
+        #status{
+            text-align: center;
+            font-size:1.2rem;
+        }
+        .mood{
+            display: flex;
+            padding-left: 23rem;
+            gap: 17.5rem;
+            margin-top: -1rem;
+        }
+        .mood button{
+            font-size: 1.4rem;
+            font-weight: 600;
+            /* border: 1px solid red; */
+            background-color: aqua;
+            padding: 15px;
+            width: 120px;
+            border-radius: 20px;
+            border: aqua;
+             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        
+        }
+        
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Mood Tracker</h1>
+    </header>
+    <main>
+        <h4 id="status">How are you feeling today ?</h4>
+        <section>
+            <figure>
+                <div class="image">
+                <img src="images/Happy.png"  alt="happyemoji">
+                <img src="images/Angry.png" alt="Angryemoji">
+                <img src="images/sad.png" alt="Sademoji">
+                </div>
+            </figure>
+            <div class="mood">
+           <button>Happy</button>
+           <button>Angry</button>
+           <button>Sad</button>
+           </div>
+        </section>
+        
+    </main>
+    <script>
+  //It Select the status element
+  const statusText = document.getElementById("status");
+
+  //It selects all the mood buttons
+  const moodButtons = document.querySelectorAll(".mood button");
+
+  // Add click event to each button
+  moodButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const mood = button.textContent;
+
+      // Update the status message based on mood
+      if (mood === "Happy") {
+        statusText.textContent = "🌞 You're feeling happy! Let the sunshine in.";
+      } else if (mood === "Angry") {
+        statusText.textContent = "🔥 You're feeling angry. Take a deep breath.";
+      } else if (mood === "Sad") {
+        statusText.textContent = "🌧️ You're feeling sad. It's okay to feel this way.";
+      }
+    });
+  });
+</script>
+</body>
+</html>
